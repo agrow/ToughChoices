@@ -12,13 +12,22 @@ public class ScenarioManager : MonoBehaviour
     [Header("Scenario Content")]
     [SerializeField] private ScenarioData scenarioData;
 
-    [SerializeField] private string[] choiceLabels =
+    [SerializeField] private string[] question1ChoiceLabels =
     {
         "VERY LIKELY",
         "SOMEWHAT LIKELY",
         "UNSURE",
         "SOMEWHAT UNLIKELY",
         "VERY UNLIKELY"
+    };
+
+    [SerializeField] private string[] question2ChoiceLabels =
+    {
+        "VERY EASY",
+        "SOMEWHAT EASY",
+        "NEUTRAL",
+        "SOMEWHAT DIFFICULT",
+        "VERY DIFFICULT"
     };
 
     [Header("Scenario Sequence")]
@@ -259,13 +268,13 @@ public class ScenarioManager : MonoBehaviour
             int capturedIndex = i;
 
             if (i < question1ChoiceButtonTexts.Length &&
-                i < choiceLabels.Length)
+                i < question1ChoiceLabels.Length)
             {
-                question1ChoiceButtonTexts[i].text = choiceLabels[i];
+                question1ChoiceButtonTexts[i].text = question1ChoiceLabels[i];
             }
 
             question1ChoiceButtons[i].onClick.AddListener(
-                () => SelectChoice(capturedIndex)
+                () => SelectQuestion1Choice(capturedIndex)
             );
         }
 
@@ -275,9 +284,9 @@ public class ScenarioManager : MonoBehaviour
             int capturedIndex = i;
 
             if (i < question2ChoiceButtonTexts.Length &&
-                i < choiceLabels.Length)
+                i < question2ChoiceLabels.Length)
             {
-                question2ChoiceButtonTexts[i].text = choiceLabels[i];
+                question2ChoiceButtonTexts[i].text = question2ChoiceLabels[i];
             }
 
             question2ChoiceButtons[i].onClick.AddListener(
@@ -1087,9 +1096,9 @@ public class ScenarioManager : MonoBehaviour
         dialogueText.fontSize = choiceDialogueFontSize;
     }
 
-    private void SelectChoice(int index)
+    private void SelectQuestion1Choice(int index)
     {
-        selectedChoice = choiceLabels[index];
+        selectedChoice = question1ChoiceLabels[index];
 
         int likertValue = 5 - index;
 
@@ -1246,7 +1255,7 @@ public class ScenarioManager : MonoBehaviour
 
         DataExportManager.Instance.RecordLikert2(likertValue);
 
-        selectedChoiceText2.text = choiceLabels[index];
+        selectedChoiceText2.text = question2ChoiceLabels[index];
 
         question2UI.SetActive(false);
         question2ResultsUI.SetActive(true);
