@@ -102,6 +102,7 @@ public class ScenarioManager : MonoBehaviour
 
     [Header("Question 1 UI")]
     [SerializeField] private GameObject question1UI;
+    [SerializeField] private TMP_Text question1PromptText;
     [SerializeField] private Button[] question1ChoiceButtons;
     [SerializeField] private TMP_Text[] question1ChoiceButtonTexts;
 
@@ -924,6 +925,12 @@ public class ScenarioManager : MonoBehaviour
         ApplyFullDialogueLayout();
 
         dialogueIndex = 0;
+
+        // Show this scenario's question above the choice buttons
+        if (scenarioData != null)
+        {
+            question1PromptText.text = scenarioData.questionText;
+        }
 
         // Create one dot for each dialogue line in this scenario
         if (scenarioData != null &&
