@@ -310,6 +310,7 @@ public class ScenarioManager : MonoBehaviour
         startScreenUI.SetActive(true);
         backgroundUI.SetActive(true);
         userIDButtons.SetActive(true);
+        userIDPlaceholder.SetActive(true);
         startButtons.SetActive(false);
         introductionUI.SetActive(false);
         dialogueUI.SetActive(false);
