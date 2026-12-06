@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 2
   scenarioName: Leadership Position
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: LeadershipPositionScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'Imagine you are part of a student organization and a leadership

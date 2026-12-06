@@ -701,23 +701,25 @@ public class ScenarioManager : MonoBehaviour
 
         string sceneName = scenarioData.sceneName;
 
-        if (SceneManager.GetSceneByName(sceneName).isLoaded)
+        if (!SceneManager.GetSceneByName(sceneName).isLoaded)
         {
-            yield break;
+            AsyncOperation loadOperation =
+                SceneManager.LoadSceneAsync(
+                    sceneName,
+                    LoadSceneMode.Additive
+                );
+
+            while (!loadOperation.isDone)
+            {
+                yield return null;
+            }
+
+            Debug.Log("Loaded scenario scene: " + sceneName);
         }
 
-        AsyncOperation loadOperation =
-            SceneManager.LoadSceneAsync(
-                sceneName,
-                LoadSceneMode.Additive
-            );
-
-        while (!loadOperation.isDone)
-        {
-            yield return null;
-        }
-
-        Debug.Log("Loaded scenario scene: " + sceneName);
+        // Use this scene's skybox, fog and lighting
+        Scene loadedScene = SceneManager.GetSceneByName(sceneName);
+        SceneManager.SetActiveScene(loadedScene);
     }
 
     private void StartScenario()
@@ -1358,6 +1360,10 @@ public class ScenarioManager : MonoBehaviour
     {
         adminTransitionInProgress = true;
 
+        // Fade to black while the admin screen is still visible
+        fadeOverlay.blocksRaycasts = true;
+        yield return StartCoroutine(Fade(1f));
+
         // Remember the currently playing scenario
         ScenarioData previousScenario = scenarioData;
 
@@ -1407,9 +1413,12 @@ public class ScenarioManager : MonoBehaviour
         }
 
         // Rebuild the randomized sequence with the selected scenario first
-        if (!scenarioSequenceManager.OverrideCurrentScenario(
-            selectedScenario))
+        if (!scenarioSequenceManager.OverrideCurrentScenario(selectedScenario))
         {
+            Debug.LogWarning("Could not switch to the selected scenario.");
+
+            yield return StartCoroutine(Fade(0f));
+            fadeOverlay.blocksRaycasts = false;
             adminTransitionInProgress = false;
             yield break;
         }
@@ -1431,6 +1440,10 @@ public class ScenarioManager : MonoBehaviour
         // Start from the first dialogue line
         ShowDialogue();
 
+        // Fade into the new scenario
+        yield return StartCoroutine(Fade(0f));
+
+        fadeOverlay.blocksRaycasts = false;
         adminTransitionInProgress = false;
     }
 

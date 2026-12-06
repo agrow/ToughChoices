@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 1
   scenarioName: Public Speaking
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: PublicSpeakingScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'Imagine your school is hosting an open-house event for prospective
