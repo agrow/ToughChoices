@@ -11143,7 +11143,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 6100559946062340537, guid: ebbceed24000d6e4c87661d025298a72, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5dbf6579e21aec04884200c7af70286e, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -19618,6 +19618,7 @@ MonoBehaviour:
   - SOMEWHAT DIFFICULT
   - VERY DIFFICULT
   scenarioSequenceManager: {fileID: 560860551}
+  ambientClip: {fileID: 8300000, guid: 5dbf6579e21aec04884200c7af70286e, type: 3}
   homeButton: {fileID: 1569744557}
   settingsButton: {fileID: 50716505}
   adminButton: {fileID: 1075652708}

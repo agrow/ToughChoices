@@ -33,6 +33,9 @@ public class ScenarioManager : MonoBehaviour
     [Header("Scenario Sequence")]
     [SerializeField] private ScenarioSequenceManager scenarioSequenceManager;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip ambientClip;
+
     [Header("Navigation")]
     [SerializeField] private Button homeButton;
     [SerializeField] private Button settingsButton;
@@ -301,6 +304,12 @@ public class ScenarioManager : MonoBehaviour
     private void ShowStartScreen()
     {
         screenRemembered = false;
+
+        // Stops the background ambience
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopAmbient();
+        }
 
         if (typingCoroutine != null)
         {
@@ -903,6 +912,12 @@ public class ScenarioManager : MonoBehaviour
 
     private void ShowEndScreen()
     {
+        // Stops the background ambience
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopAmbient();
+        }
+        
         // Hide gameplay UI
         dialogueUI.SetActive(false);
         resultsUI.SetActive(false);
@@ -937,6 +952,12 @@ public class ScenarioManager : MonoBehaviour
     private void ShowDialogue()
     {
         screenRemembered = false;
+
+        // Start the background ambience when a scenario begins
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayAmbient(ambientClip);
+        }
 
         dialogueUI.SetActive(true);
         startScreenUI.SetActive(false);
