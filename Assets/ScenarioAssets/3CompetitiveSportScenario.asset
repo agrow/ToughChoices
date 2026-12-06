@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 3
   scenarioName: Competitive Sport
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: CompetitiveSportsScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'For the first day of school, your school organizes a voluntary

@@ -23,4 +23,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SenseOfHumourScene.unity
     guid: a8679a2d3af77473c91f18872b0641df
+  - enabled: 1
+    path: Assets/Scenes/LeadershipPositionScene.unity
+    guid: 4d19e65a340c44a2d8a20d275264946a
+  - enabled: 1
+    path: Assets/Scenes/PublicSpeakingScene.unity
+    guid: 4ecb05671812e4ff2beabd8591f98d26
+  - enabled: 1
+    path: Assets/Scenes/ModeOfTransportationScene.unity
+    guid: bd73cf8e85bb1482d8cee0379da7c523
+  - enabled: 1
+    path: Assets/Scenes/NewFoodScene.unity
+    guid: 0ee126b3e63444cc79127e70540394c0
   m_configObjects: {}

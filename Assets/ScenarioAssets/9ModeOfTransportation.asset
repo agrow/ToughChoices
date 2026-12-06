@@ -15,12 +15,8 @@ MonoBehaviour:
   scenarioID: 9
   scenarioName: Mode Of Transportation
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: ModeOfTransportationScene
   dialogueLines:
-  - speakerName: 
-    dialogueText: 'A nearby college in your community is offering summer classes
-      on some interesting and new topics that are unfamiliar to you. '
-    typingSpeed: 0.03
   - speakerName: 
     dialogueText: 'Imagine you are going sightseeing in a new country with some family. '
     typingSpeed: 0.03

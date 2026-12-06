@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 7
   scenarioName: Trying New Food
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: NewFoodScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'Imagine you and your family are going out to eat at your favorite
