@@ -12,7 +12,7 @@ public class ScenarioManager : MonoBehaviour
     [Header("Scenario Content")]
     [SerializeField] private ScenarioData scenarioData;
 
-    [SerializeField] private string[] choiceLabels =
+    [SerializeField] private string[] question1ChoiceLabels =
     {
         "VERY LIKELY",
         "SOMEWHAT LIKELY",
@@ -21,8 +21,20 @@ public class ScenarioManager : MonoBehaviour
         "VERY UNLIKELY"
     };
 
+    [SerializeField] private string[] question2ChoiceLabels =
+    {
+        "VERY EASY",
+        "SOMEWHAT EASY",
+        "NEUTRAL",
+        "SOMEWHAT DIFFICULT",
+        "VERY DIFFICULT"
+    };
+
     [Header("Scenario Sequence")]
     [SerializeField] private ScenarioSequenceManager scenarioSequenceManager;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip ambientClip;
 
     [Header("Navigation")]
     [SerializeField] private Button homeButton;
@@ -93,6 +105,7 @@ public class ScenarioManager : MonoBehaviour
 
     [Header("Question 1 UI")]
     [SerializeField] private GameObject question1UI;
+    [SerializeField] private TMP_Text question1PromptText;
     [SerializeField] private Button[] question1ChoiceButtons;
     [SerializeField] private TMP_Text[] question1ChoiceButtonTexts;
 
@@ -170,6 +183,7 @@ public class ScenarioManager : MonoBehaviour
     private int currentQuestion = 1;
     private bool restartInProgress = false;
     private bool transitionInProgress = false;
+    private bool screenRemembered = false;
 
 
     private void Update()
@@ -194,6 +208,7 @@ public class ScenarioManager : MonoBehaviour
         settingsButton.onClick.AddListener(ShowSettingsScreen);
         settingsStartButton.onClick.AddListener(ShowSettingsScreen);
         adminButton.onClick.AddListener(ShowAdminPin);
+        homeButton.onClick.AddListener(CloseScenarioSelection);
         confirmSettingsButton.onClick.AddListener(HideSettingsScreen);
         userIDConfirmButton.onClick.AddListener(ValidateUserID);
         startButton.onClick.AddListener(() =>
@@ -259,13 +274,13 @@ public class ScenarioManager : MonoBehaviour
             int capturedIndex = i;
 
             if (i < question1ChoiceButtonTexts.Length &&
-                i < choiceLabels.Length)
+                i < question1ChoiceLabels.Length)
             {
-                question1ChoiceButtonTexts[i].text = choiceLabels[i];
+                question1ChoiceButtonTexts[i].text = question1ChoiceLabels[i];
             }
 
             question1ChoiceButtons[i].onClick.AddListener(
-                () => SelectChoice(capturedIndex)
+                () => SelectQuestion1Choice(capturedIndex)
             );
         }
 
@@ -275,9 +290,9 @@ public class ScenarioManager : MonoBehaviour
             int capturedIndex = i;
 
             if (i < question2ChoiceButtonTexts.Length &&
-                i < choiceLabels.Length)
+                i < question2ChoiceLabels.Length)
             {
-                question2ChoiceButtonTexts[i].text = choiceLabels[i];
+                question2ChoiceButtonTexts[i].text = question2ChoiceLabels[i];
             }
 
             question2ChoiceButtons[i].onClick.AddListener(
@@ -288,6 +303,14 @@ public class ScenarioManager : MonoBehaviour
 
     private void ShowStartScreen()
     {
+        screenRemembered = false;
+
+        // Stops the background ambience
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopAmbient();
+        }
+
         if (typingCoroutine != null)
         {
             StopCoroutine(typingCoroutine);
@@ -300,6 +323,7 @@ public class ScenarioManager : MonoBehaviour
         startScreenUI.SetActive(true);
         backgroundUI.SetActive(true);
         userIDButtons.SetActive(true);
+        userIDPlaceholder.SetActive(true);
         startButtons.SetActive(false);
         introductionUI.SetActive(false);
         dialogueUI.SetActive(false);
@@ -321,6 +345,7 @@ public class ScenarioManager : MonoBehaviour
         adminButton.gameObject.SetActive(false);
         restartButton.gameObject.SetActive(false);
         settingsButton.gameObject.SetActive(false);
+        homeButton.gameObject.SetActive(false);
 
         if (explanationInputField1 != null)
         {
@@ -362,16 +387,7 @@ public class ScenarioManager : MonoBehaviour
 
         if (scenarioSelectionUI.activeSelf)
         {
-            scenarioSelectionUI.SetActive(false);
-
-            // Hide the admin only Restart button
-            restartButton.gameObject.SetActive(false);
-
-            // Hide the Restart confirmation prompt if necessary
-            restartPromptUI.SetActive(false);
-
-            Debug.Log("Closed Scenario Selection UI.");
-
+            CloseScenarioSelection();
             return;
         }
 
@@ -481,9 +497,14 @@ public class ScenarioManager : MonoBehaviour
         adminButton.gameObject.SetActive(false);
     }
 
-    private void ShowSettingsScreen()
+     // Saves the current screen once so it can't be overwritten
+    private void RememberCurrentScreen()
     {
-        // Remember the current UI state
+        if (screenRemembered)
+        {
+            return;
+        }
+
         startScreenWasActive = startScreenUI.activeSelf;
         introductionWasActive = introductionUI.activeSelf;
         dialogueWasActive = dialogueUI.activeSelf;
@@ -498,37 +519,12 @@ public class ScenarioManager : MonoBehaviour
         clickAnywhereWasActive = clickAnywhereButton.gameObject.activeSelf;
         settingsButtonWasActive = settingsButton.gameObject.activeSelf;
 
-        // Hide the current screen
-        startScreenUI.SetActive(false);
-        introductionUI.SetActive(false);
-        dialogueUI.SetActive(false);
-        resultsUI.SetActive(false);
-        question1UI.SetActive(false);
-        question1ResultsUI.SetActive(false);
-        question2UI.SetActive(false);
-        question2ResultsUI.SetActive(false);
-        submitResponsePromptUI.SetActive(false);
-        conclusionUI.SetActive(false);
-        backgroundUI.SetActive(false);
-        scenarioSelectionUI.SetActive(false);
-        restartPromptUI.SetActive(false);
-        clickAnywhereButton.gameObject.SetActive(false);
-
-        // Show Settings
-        settingsUI.SetActive(true);
-        backgroundUI.SetActive(true);
-        adminButton.gameObject.SetActive(true);
-        settingsButton.gameObject.SetActive(false);
-        restartButton.gameObject.SetActive(false);
+        screenRemembered = true;
     }
 
-    private void HideSettingsScreen()
+    // Brings back the saved screen
+    private void RestoreRememberedScreen()
     {
-        settingsUI.SetActive(false);
-        backgroundUI.SetActive(false);
-        adminButton.gameObject.SetActive(false);
-
-        // Restore whichever UI was active before Settings opened
         startScreenUI.SetActive(startScreenWasActive);
         introductionUI.SetActive(introductionWasActive);
         dialogueUI.SetActive(dialogueWasActive);
@@ -542,13 +538,50 @@ public class ScenarioManager : MonoBehaviour
         scenarioSelectionUI.SetActive(scenarioSelectionWasActive);
         clickAnywhereButton.gameObject.SetActive(clickAnywhereWasActive);
         settingsButton.gameObject.SetActive(settingsButtonWasActive);
+        restartButton.gameObject.SetActive(scenarioSelectionWasActive);
 
-        restartButton.gameObject.SetActive(
-            scenarioSelectionWasActive
-        );
+        screenRemembered = false;
+    }
+
+    // Hides every main screen
+    private void HideAllScreens()
+    {
+        startScreenUI.SetActive(false);
+        introductionUI.SetActive(false);
+        dialogueUI.SetActive(false);
+        resultsUI.SetActive(false);
+        question1UI.SetActive(false);
+        question1ResultsUI.SetActive(false);
+        question2UI.SetActive(false);
+        question2ResultsUI.SetActive(false);
+        submitResponsePromptUI.SetActive(false);
+        conclusionUI.SetActive(false);
+        scenarioSelectionUI.SetActive(false);
+        restartPromptUI.SetActive(false);
+        clickAnywhereButton.gameObject.SetActive(false);
+    }
+
+    private void ShowSettingsScreen()
+    {
+        RememberCurrentScreen();
+        HideAllScreens();
+
+        settingsUI.SetActive(true);
+        backgroundUI.SetActive(true);
+        adminButton.gameObject.SetActive(true);
+        settingsButton.gameObject.SetActive(false);
+        restartButton.gameObject.SetActive(false);
+    }
+
+    private void HideSettingsScreen()
+    {
+        settingsUI.SetActive(false);
+        adminButton.gameObject.SetActive(false);
+
+        RestoreRememberedScreen();
     }
     
-    private void ShowAdminPin()
+    public void ShowAdminPin()
     {
         adminPinInputField.text = "";
         incorrectPinText.text = "";
@@ -558,15 +591,32 @@ public class ScenarioManager : MonoBehaviour
 
     private void ShowScenarioSelectionScreen()
     {
-        adminPromptUI.SetActive(false);
-        settingsButton.gameObject.SetActive(false);
-        adminButton.gameObject.SetActive(false);
+        // Saves the screen only if we came from the shortcut
+        // If we came through Settings it was already saved
+        RememberCurrentScreen();
+        HideAllScreens();
 
+        adminPromptUI.SetActive(false);
+        settingsUI.SetActive(false);
+        adminButton.gameObject.SetActive(false);
+        settingsButton.gameObject.SetActive(false);   // stops the loop
+
+        backgroundUI.SetActive(true);
         scenarioSelectionUI.SetActive(true);
-        settingsButton.gameObject.SetActive(true);
         restartButton.gameObject.SetActive(true);
+        homeButton.gameObject.SetActive(true);        // the way out
 
         RefreshScenarioSelectionButtons();
+    }
+
+    private void CloseScenarioSelection()
+    {
+        scenarioSelectionUI.SetActive(false);
+        restartPromptUI.SetActive(false);
+        homeButton.gameObject.SetActive(false);
+
+        // Go back to whatever screen was open before Settings
+        HideSettingsScreen();
     }
 
     private void ShowIntroduction()
@@ -862,6 +912,12 @@ public class ScenarioManager : MonoBehaviour
 
     private void ShowEndScreen()
     {
+        // Stops the background ambience
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopAmbient();
+        }
+        
         // Hide gameplay UI
         dialogueUI.SetActive(false);
         resultsUI.SetActive(false);
@@ -895,6 +951,14 @@ public class ScenarioManager : MonoBehaviour
 
     private void ShowDialogue()
     {
+        screenRemembered = false;
+
+        // Start the background ambience when a scenario begins
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayAmbient(ambientClip);
+        }
+
         dialogueUI.SetActive(true);
         startScreenUI.SetActive(false);
         settingsUI.SetActive(false);
@@ -915,6 +979,12 @@ public class ScenarioManager : MonoBehaviour
         ApplyFullDialogueLayout();
 
         dialogueIndex = 0;
+
+        // Show this scenario's question above the choice buttons
+        if (scenarioData != null)
+        {
+            question1PromptText.text = scenarioData.questionText;
+        }
 
         // Create one dot for each dialogue line in this scenario
         if (scenarioData != null &&
@@ -1087,9 +1157,9 @@ public class ScenarioManager : MonoBehaviour
         dialogueText.fontSize = choiceDialogueFontSize;
     }
 
-    private void SelectChoice(int index)
+    private void SelectQuestion1Choice(int index)
     {
-        selectedChoice = choiceLabels[index];
+        selectedChoice = question1ChoiceLabels[index];
 
         int likertValue = 5 - index;
 
@@ -1246,7 +1316,7 @@ public class ScenarioManager : MonoBehaviour
 
         DataExportManager.Instance.RecordLikert2(likertValue);
 
-        selectedChoiceText2.text = choiceLabels[index];
+        selectedChoiceText2.text = question2ChoiceLabels[index];
 
         question2UI.SetActive(false);
         question2ResultsUI.SetActive(true);

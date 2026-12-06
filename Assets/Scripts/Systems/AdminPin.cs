@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class AdminPin : MonoBehaviour
 {
-    [Header("Admin Prompt UI")]
-    [SerializeField] private GameObject screen;
+    [Header("Scenario Manager")]
+    [SerializeField] private ScenarioManager scenarioManager;
 
     private bool shortcutTriggered = false;
 
@@ -43,21 +43,10 @@ public class AdminPin : MonoBehaviour
 
     private void ShowPrompt()
     {
-        if (screen != null)
+        if (scenarioManager != null)
         {
-            screen.SetActive(true);
-            Debug.Log("Admin Pin Prompt Triggered!");
+            // Opens the PIN prompt the same way the Admin button does
+            scenarioManager.ShowAdminPin();
         }
     }
-
-    public void HidePrompt()
-    {
-        if (screen != null)
-        {
-            screen.SetActive(false);
-        }
-
-        shortcutTriggered = false;
-    }
-
 }

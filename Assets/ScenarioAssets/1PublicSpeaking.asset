@@ -22,10 +22,12 @@ MonoBehaviour:
       students and their families. It is expected that up to 500 guests will attend. '
     typingSpeed: 0.03
   - speakerName: 
-    dialogueText: "Your school is recruiting volunteers to get on a stage and speak
-      to the attendees about their experience as a student. You want to volunteer
-      but you have never spoken to an audience this large before and you don\u2019t
-      know if you can do it. "
+    dialogueText: 'Your school is recruiting volunteers to get on a stage and speak
+      to the attendees about their experience as a student. '
+    typingSpeed: 0.03
+  - speakerName: 
+    dialogueText: "You want to volunteer but you have never spoken to an audience
+      this large before and you don\u2019t know if you can do it."
     typingSpeed: 0.03
   - speakerName: 
     dialogueText: How likely are you to volunteer for this opportunity?

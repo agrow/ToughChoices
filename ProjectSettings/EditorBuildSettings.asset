@@ -9,9 +9,18 @@ EditorBuildSettings:
     path: Assets/Scenes/MainScene.unity
     guid: 40d4c553eaad46248b3140c90ec2e38e
   - enabled: 1
-    path: Assets/Scenes/OutdoorHighSchoolScene.unity
+    path: Assets/Scenes/CompetitiveSportsScene.unity
     guid: c5b812550edd945be9648ca9d3628417
   - enabled: 1
-    path: Assets/Scenes/IndoorClassroomScene.unity
+    path: Assets/Scenes/TeacherDisagreementScene.unity
     guid: 0976f085403b946f2b0ada4481fb1b3e
+  - enabled: 1
+    path: Assets/Scenes/SummerClassScene.unity
+    guid: 00bfe5b6259704e9e8cdb015b55b420b
+  - enabled: 1
+    path: Assets/Scenes/LunchAskOutScene.unity
+    guid: 110abed3d823f4b4abb825f6c81ee948
+  - enabled: 1
+    path: Assets/Scenes/SenseOfHumourScene.unity
+    guid: a8679a2d3af77473c91f18872b0641df
   m_configObjects: {}
