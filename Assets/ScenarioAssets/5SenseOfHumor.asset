@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 5
   scenarioName: 'Sense of Humor '
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: SenseOfHumourScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'Imagine you are in a social gathering with people you are not

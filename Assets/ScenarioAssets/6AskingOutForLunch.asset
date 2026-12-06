@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 6
   scenarioName: Asking Out For Lunch
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: LunchAskOutScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'Imagine you were recently paired with someone for a group project

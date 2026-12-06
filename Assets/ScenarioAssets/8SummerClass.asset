@@ -15,7 +15,7 @@ MonoBehaviour:
   scenarioID: 8
   scenarioName: Summer Class
   isAvailable: 1
-  sceneName: OutdoorHighschoolScene
+  sceneName: SummerClassScene
   dialogueLines:
   - speakerName: 
     dialogueText: 'A nearby college in your community is offering summer classes
