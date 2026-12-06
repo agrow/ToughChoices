@@ -15,6 +15,9 @@ cycle through multiple animations, or they may only perform one for the whole ga
 - SitToStand
 - SittingTalking1
 - SittingTalking2
+- SittingTalking3
+- StandingTalking1
+- StandingTalking2
 - JogForward
 - GoalkeeperIdle1
 - GoalkeeperIdle2
@@ -29,12 +32,8 @@ public class NPCAnimations : MonoBehaviour
     private float crossfade = 0.0f;
     private float timer;
     private bool animationStarted = false;
-    private float trackTransitionX1 = -27.5f;
-    private float trackTransitionX2 = 3.3f;
     
     private string idle = "Idle";
-    private string running = "Running";
-    private string walking = "Walking";
     private string jump = "Jump";
     private string talking1 = "Talking1";
     private string talking2 = "Talking2";
@@ -42,6 +41,9 @@ public class NPCAnimations : MonoBehaviour
     private string sittostand = "SitToStand";
     private string sittingtalking1 = "SittingTalking1";
     private string sittingtalking2 = "SittingTalking2";
+    private string sittingtalking3 = "SittingTalking3";
+    private string standingTalking1 = "StandingTalking1";
+    private string standingTalking2 = "StandingTalking2";
     private string sittingidle = "SittingIdle";
     private string jogforward = "JogForward";
     private string goalkeeperidle1 = "GoalkeeperIdle1";
@@ -120,6 +122,45 @@ public class NPCAnimations : MonoBehaviour
             else
             {
                 animator.CrossFade(sittingtalking2, 0.2f);
+                animationStarted = true;
+            }
+        }
+        else if (String.Compare(sittingtalking3, animation) == 0)
+        {
+            if (timer > 0)
+            {
+                animator.CrossFade(sittingidle, 0.0f);
+                timer -= Time.deltaTime;
+            }
+            else
+            {
+                animator.CrossFade(sittingtalking3, 0.2f);
+                animationStarted = true;
+            }
+        }
+        else if (String.Compare(standingTalking1, animation) == 0)
+        {
+            if (timer > 0)
+            {
+                animator.CrossFade(idle, 0.0f);
+                timer -= Time.deltaTime;
+            }
+            else
+            {
+                animator.CrossFade(standingTalking1, 0.2f);
+                animationStarted = true;
+            }
+        }
+        else if (String.Compare(standingTalking2, animation) == 0)
+        {
+            if (timer > 0)
+            {
+                animator.CrossFade(idle, 0.0f);
+                timer -= Time.deltaTime;
+            }
+            else
+            {
+                animator.CrossFade(standingTalking2, 0.2f);
                 animationStarted = true;
             }
         }

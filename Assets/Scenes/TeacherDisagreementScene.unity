@@ -295,7 +295,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 104243164}
-  m_Enabled: 0
+  m_Enabled: 1
 --- !u!20 &104243166
 Camera:
   m_ObjectHideFlags: 0
@@ -2448,7 +2448,7 @@ GameObject:
   - component: {fileID: 243542969}
   - component: {fileID: 243542970}
   m_Layer: 0
-  m_Name: IndoorClassroomCinemachineTimeline
+  m_Name: Timeline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21561,9 +21561,9 @@ SceneRoots:
   - {fileID: 627676537}
   - {fileID: 439436126}
   - {fileID: 198758107}
+  - {fileID: 1768066697}
   - {fileID: 2045104607}
   - {fileID: 1180716083}
   - {fileID: 1740156225}
   - {fileID: 243542969}
-  - {fileID: 1768066697}
   - {fileID: 464448785}
